@@ -1,0 +1,16 @@
+*.md
+!README.md
+!TESTS.md
+*.zip
+*.png
+!icon*.png
+*.html
+!index.html
+!*/index.html
+/originals/
+.obsidian/
+node_modules/
+.qa/
+*.log
+*.tmp
+.env*
