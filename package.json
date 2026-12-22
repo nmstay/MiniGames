@@ -1,0 +1,10 @@
+{
+  "name": "minigames",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node build.js",
+    "test": "node tests/logic.js",
+    "browser": "node tests/browser.js"
+  }
+}
