@@ -1,0 +1,9 @@
+<resources>
+    <color name="midnight">#10111a</color>
+    <style name="Arcade" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/midnight</item>
+        <item name="android:statusBarColor">@color/midnight</item>
+        <item name="android:navigationBarColor">@color/midnight</item>
+        <item name="android:colorAccent">#d1f878</item>
+    </style>
+</resources>

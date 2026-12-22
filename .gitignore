@@ -14,3 +14,10 @@ node_modules/
 *.log
 *.tmp
 .env*
+*.apk
+*.idsig
+*.jks
+*.p12
+*.keystore
+*.dpapi
+/android/out/
