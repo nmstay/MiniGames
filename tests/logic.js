@@ -56,7 +56,8 @@ for(const file of list){
  if(!file.endsWith('.html'))continue;
  const data=fs.readFileSync(file,'utf8');
  new vm.Script(data.split('<script>')[1].split('</script>')[0]);
- assert(!/https?:\/\/|(?<!promptInstall\.)\b(alert|prompt|confirm)\s*\(/.test(data));
+ assert(!/https?:\/\/|\b(alert|prompt|confirm)\s*\(/.test(data));
+ assert(!/beforeinstallprompt|id="install"|id="bar"|class="track"/.test(data));
  if(file!=='index.html')assert(data.includes('../index.html'));
 }
 console.log('PASS: 1500 seeded puzzles per generator, rotation, paths, discs, echo, vault, 11 pages and all offline assets');

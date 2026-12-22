@@ -38,7 +38,8 @@ function game(){
     b.classList.add('miss');cells[pads[index]].classList.add('answer');
     return complete('Outlined pad was next',2000);
    }
-   beep(i*1.5);b.animate([{transform:'scale(.83)',filter:'brightness(1.6)'},{transform:'scale(1)'}],190);
+   beep(i*1.5);
+   if(!matchMedia('(prefers-reduced-motion: reduce)').matches)b.animate([{transform:'scale(.92)'},{transform:'scale(1)'}],160);
    index++;instruction();
    if(index===pads.length)complete('Sequence complete!');
   });
@@ -47,29 +48,37 @@ function game(){
 }
 // game 2
 function game(){
- const count=[6,8,12][d],ids=shuffle(range(12),rng).slice(0,count);
+ const count=[6,8,12][d],ids=shuffle(range(fruits.length),rng).slice(0,count);
  const cards=shuffle([...ids,...ids],rng);
  let open=null,pairs=0,busy=false;
- say('Find '+count+' pairs');
- const cells=board(4,count*2,()=>'<span class="backface">✦</span>',(i,b)=>{
+ say('Find '+count+' fruit pairs');
+ const back='<span class="backface" aria-hidden="true">?</span>';
+ function faceDown(b){
+   b.classList.remove('turned');
+   b.innerHTML=back;
+   b.ariaLabel='Card '+(+b.dataset.i+1)+', face down';
+ }
+ const cells=board(4,count*2,()=>back,(i,b)=>{
    if(busy||i===open||b.classList.contains('hit'))return;
    flips++;hud();beep(2);
-   b.innerHTML=glyph(cards[i]%9)+(cards[i]>=9?'<i class="ring"></i>':'');
+   b.innerHTML=fruit(cards[i]);
+   b.ariaLabel='Card '+(i+1)+', '+fruits[cards[i]].name;
    b.classList.add('turned');
    if(open===null){open=i;return}
    const a=cells[open],match=cards[open]===cards[i];mark(match);busy=true;
    if(match){
-    [a,b].forEach(el=>el.classList.add('hit'));pairs++;
+    [a,b].forEach(el=>{el.classList.add('hit');el.ariaLabel+=', matched'});pairs++;
     say(pairs+' / '+count+' pairs');
     if(pairs===count)return complete('All pairs found!');
     busy=false;open=null;
    }else{
     wait(900,()=>{
-     for(const el of [a,b]){el.classList.remove('turned');el.innerHTML='<span class="backface">✦</span>'}
+     [a,b].forEach(faceDown);
      open=null;busy=false;
     });
    }
  },'pairs');
+ cells.forEach(faceDown);
 }
 // game 3
 function game(){
@@ -119,11 +128,13 @@ function game(){
 function game(){
  const {before,after,changed}=shiftBoard(d,extra,rng),cols=d?4:3;
  say('Remember these shapes');
- board(cols,before.length,i=>glyph(before[i]));
+ const cells=board(cols,before.length,i=>glyph(before[i]),null,'shift');
  wait(2500+800*d,()=>{
-  arena('');say('Watch for changes');
-  wait(520,()=>{
-   const cells=board(cols,after.length,i=>glyph(after[i]));
+  // Keep the board and its backgrounds stationary between the two views.
+  cells.forEach(b=>b.innerHTML='<span class="cover" aria-hidden="true">?</span>');
+  say('Look for changes');
+  wait(950,()=>{
+   cells.forEach((b,i)=>b.innerHTML=glyph(after[i]));
    selectSet(cells,changed,n=>'Find '+n+' changed '+(n===1?'tile':'tiles'));
   });
  });

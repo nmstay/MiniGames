@@ -4,18 +4,24 @@ The APK packages the hub and all ten games in a single Android WebView. The acti
 
 ## Share
 
-Send only `MiniGames-1.0.0.apk`. Open the file on an Android phone with an up-to-date system WebView and follow the installation prompts. The minimum OS is Android 8.0 (API 26). Device or administrator policies can restrict direct installations. If direct installation is unavailable, [play in a browser](https://nmstay.github.io/MiniGames/).
+Send [MiniGames 1.1.0](https://github.com/nmstay/MiniGames/releases/download/v1.1.0/MiniGames-1.1.0.apk) or its [QR code](https://github.com/nmstay/MiniGames/releases/download/v1.1.0/MiniGames-1.1.0-APK-QR.png). Open the APK on a phone running Android 8.0 or later with an up-to-date system WebView. To keep existing records, update the previous installation in place. Device policies can restrict direct installations. You can also [play in a browser](https://nmstay.github.io/MiniGames/).
 
 ## Rebuild
 
 Use PowerShell 7, Node, JDK 17, the Android 36 platform and Android 36 build tools. This build uses aapt2, javac, D8, zipalign and apksigner directly. Use `-JavaHome`, `-BuildTools` and `-Platform` to override the compiler, tools directory and android.jar path. Defaults point at the portable build tools under `%LOCALAPPDATA%\MiniGamesBuild` on the original build machine.
 
 1. Edit game sources, then run `node build.js` in the repository root.
-2. For an update, increment both Android manifest version fields and adjust the output filename in `android/build.ps1`.
+2. For an update, increment both Android manifest version fields. The output filename uses the version name.
 3. Run `.\android\build.ps1` in PowerShell 7 under the Windows account that created the key. The script checks the game logic, builds the APK and verifies its signature, contents and alignment.
 4. Install on a test device and check that saved scores remain available after an update.
 
 The original signing files are outside the repository under `%LOCALAPPDATA%\MiniGamesSigning`. The key store uses a random password protected by Windows DPAPI for the current Windows user. Keep a secure, private backup of the key store and its password before changing PCs or reinstalling Windows. A copy of the DPAPI file alone is not a portable password backup. Never include either signing file with the APK. Android updates require the original signing identity. `-InitializeKey` is intended only for the very first build of a separate app.
+
+## Release 1.1.0 verification
+
+- Version code 2, same app ID and signing certificate as 1.0.0. APK signatures v2 and v3 and alignment verified.
+- SHA-256 `00077B5F2DC2B738B82014E4032D5AE4EE307DB8691C694F1A4A1E7D5BF54079`.
+- The updated play screens use static counters. Pair Match has twelve fruit illustrations, and Spot the Shift keeps the grid in place across the transition. The library has no install button.
 
 ## Release 1.0.0 verification
 

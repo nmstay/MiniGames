@@ -8,7 +8,7 @@ A short-session memory arcade for phones and desktops. Play a daily selection of
 
 1. Open [MiniGames](https://nmstay.github.io/MiniGames/) in Chrome while connected.
 2. Wait for **Ready offline** below the library. This includes games you have never opened.
-3. Tap **Install** or open the Chrome menu and choose **Add to Home screen** or **Install app**.
+3. Open the Chrome menu and choose **Add to Home screen** or **Install app**.
 4. Open MiniGames from the home screen. To check offline access, turn on airplane mode and try another game. Turn airplane mode off afterward.
 
 The link is enough to play. No APK is needed. Open the hub online occasionally to download updates. After downloading an update, close all MiniGames tabs and reopen. Clearing site data removes downloaded games and scores. Open online again if the browser has reclaimed its offline storage.
@@ -19,7 +19,7 @@ The link is enough to play. No APK is needed. Open the hub online occasionally t
 |---|---|---|
 | [Grid Pulse](https://nmstay.github.io/MiniGames/grid-pulse/) | Recall lit squares, optionally rotated clockwise. | 4×4 → 5×5 → 6×6 |
 | [Dual-Signal Sequence](https://nmstay.github.io/MiniGames/dual-signal-sequence/) | Repeat the beats forward or backward. | 4 → 6 → 9 pads |
-| [Geo-Flip Pairs](https://nmstay.github.io/MiniGames/geo-flip-pairs/) | Match hidden symbols. A ring distinguishes a different card. | 6 → 8 → 12 pairs |
+| [Pair Match](https://nmstay.github.io/MiniGames/geo-flip-pairs/) | Turn over the cards and match illustrated fruit twins. | 6 → 8 → 12 pairs |
 | [Pathfinder Recall](https://nmstay.github.io/MiniGames/pathfinder-recall/) | Tap or drag along the missing route. | 4 → 6 → 9 steps |
 | [Spot the Shift](https://nmstay.github.io/MiniGames/spot-the-shift/) | Find changed shapes. | 1 → 2 → 3 changes |
 | [Orbit Tracker](https://nmstay.github.io/MiniGames/orbit-tracker/) | Follow the starred discs through moving crowds. | 1 of 4 → 2 of 6 → 3 of 8 |

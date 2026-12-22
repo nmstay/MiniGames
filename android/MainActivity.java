@@ -24,7 +24,7 @@ public final class MainActivity extends Activity {
         super.onCreate(state);
         FrameLayout container = new FrameLayout(this);
         browser = new WebView(this);
-        browser.setBackgroundColor(0xff10111a);
+        browser.setBackgroundColor(0xff181433);
         container.addView(browser, new FrameLayout.LayoutParams(-1, -1));
         if (Build.VERSION.SDK_INT >= 30) {
             getWindow().setDecorFitsSystemWindows(false);

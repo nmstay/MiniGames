@@ -1,4 +1,8 @@
-# MiniGames 1.0 test report
+# MiniGames 1.1 test report
+
+The 1.1 update passed all 30 combinations in Chrome on the site build and on pages extracted from the signed APK. New checks cover the absence of the timer bar and install button, the stable tile grid in Spot the Shift, twelve unique fruit faces, and the reset of both images and accessible names after a mismatch. Physical Android devices and an in-place Android upgrade were not tested in this pass.
+
+To run the browser checks on extracted APK content, set `APK_WEB` to the extracted `assets/web` directory. This mode skips service worker tests because the APK uses its own packaged files.
 
 ## Automated coverage
 

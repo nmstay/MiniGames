@@ -15,10 +15,7 @@ for(const file of pages){
         .replace(/<link rel="(?:icon|manifest)"[^>]+>\s*/g, '')
         .replace(/if\('serviceWorker' in navigator[^]*?\n}\r?\n/, '');
     if(file==='index.html'){
-        data = data.replace(/<button id="install">.*?<\/button>/, '<small>Offline</small>')
-            .replace(/<span id="offline">.*?<\/span>/, '<span id="offline">Ready offline</span>')
-            .replace(/<dialog>.*?<\/dialog>/, '')
-            .replace(/addEventListener\('beforeinstallprompt'[^]*?\nrefresh\(\);/, 'refresh();');
+        data = data.replace(/<span id="offline">.*?<\/span>/, '<span id="offline">Ready offline</span>');
     }
     // Support older WebViews where Array.at and dynamic viewport units are absent.
     data = data.replaceAll('path.at(-1)', 'path[path.length-1]')

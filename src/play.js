@@ -4,9 +4,9 @@ const variantLabel=({0:'Rotate 90° clockwise',1:'Reverse order',3:'Reverse trai
 const guides=[
  'Watch the bright squares. When they fade, tap those locations in any order. With rotation on, top left becomes top right.',
  'Watch the pads flash, then tap in order. Two flashes of one pad count as two taps. Reverse starts with the last beat.',
- 'Turn over two cards. Matching symbols stay visible. A perfect board has no mismatches. Try to use fewer flips next time.',
+ 'Turn over two cards. Matching fruits stay face up. Find all the pairs in as few flips as you can.',
  'Follow the numbered dots. When they fade, tap or drag along the same route. In reverse, start at the last dot.',
- 'Study the symbols. After the blank screen, tap all symbols that are different. Positions stay fixed.',
+ 'Study the symbols. After the tiles turn over, tap every symbol that changed. Positions stay fixed.',
  'Memorize the starred discs. Keep watching them as they move without stars. Tap them once they stop.',
  'Compare each symbol with the one the chosen number of turns earlier. For 2 back, a circle, triangle, then circle is a match.',
  'Remember the lit cells. Select a block and tap where its top-left square belongs, or drag it onto the grid. Fill the original outline exactly. Undo lets you move the last block.',
@@ -33,9 +33,8 @@ function loop(now){
    if(action){
      elapsed+=dt;
      if(frame)frame(dt,elapsed);
-     $('#bar').style.width=Math.max(0,100-100*elapsed/total)+'%';
      if(elapsed>=total){
-       const cb=action;action=frame=null;$('#bar').style.width='0%';cb();
+       const cb=action;action=frame=null;cb();
      }
    }
  }
@@ -65,7 +64,7 @@ function guide(first){
  const samples=[
    'If the top row flashes, tap that row. With rotation, tap the right column.',
    'If you see ● ▲ ●, tap circle, triangle, circle.',
-   'If you turn over two different cards, remember both positions for your next try. A ring changes the symbol.',
+   'Found a strawberry and a pineapple? Remember their positions for when you spot their twins.',
    'If the trail goes right, then down, start where the first dot lit up and follow those two moves.',
    'If a triangle becomes a circle, tap the new circle.',
    'If a starred disc moves left, follow it even when it bounces back to the right.',
@@ -90,7 +89,7 @@ function start(training=false,retry=null){
  <div><small>Best</small><b>${record(GAME,d,variant).score||'—'}</b></div>
  <div><small>${GAME===2?'Flips':GAME===6?'Hits':'Round'}</small><b id="round"></b></div>
  <div><small>${[2,6].includes(GAME)||practice?'Streak':'Lives'}</small><b id="lives"></b></div></div>
- <div class="message" aria-live="polite"></div><div class="track"><div id="bar"></div></div>
+ <div class="message" aria-live="polite"></div>
  <div id="arena"></div><div id="tray"></div>
  <div class="controls"><button id="reset">${icon('reset')} Restart</button><span>${levels[d]}${variant?' +':''}</span><button id="pause">${icon('pause')} Pause</button></div></div>
  <div id="paused" hidden><h2>Paused</h2><button class="primary" id="resume">Resume</button><button id="menu">Game menu</button></div>`;

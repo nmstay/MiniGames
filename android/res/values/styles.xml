@@ -1,5 +1,5 @@
 <resources>
-    <color name="midnight">#10111a</color>
+    <color name="midnight">#181433</color>
     <style name="Arcade" parent="android:style/Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/midnight</item>
         <item name="android:statusBarColor">@color/midnight</item>

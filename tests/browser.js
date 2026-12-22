@@ -10,7 +10,7 @@ const server=http.createServer((req,res)=>{
  if(![...list,'sw.js'].includes(f)||(version===2&&f==='icon192.png')){res.writeHead(404);res.end();return}
  res.writeHead(200,{'Content-Type':types[path.extname(f)],'Cache-Control':'no-store'});
  if(f==='sw.js')res.end(fs.readFileSync(f,'utf8').replace('minigames-','minigames-test'+version+'-'));
- else res.end(fs.readFileSync(f));
+ else res.end(fs.readFileSync(process.env.APK_WEB?path.join(process.env.APK_WEB,f):f));
 });
 const qa='.qa';fs.mkdirSync(qa,{recursive:true});
 async function run(){
@@ -27,9 +27,12 @@ async function run(){
  await page.goto(base);await page.getByText('Ready offline',{exact:true}).waitFor({timeout:30000});
  const links=await page.locator('.card').evaluateAll(nodes=>nodes.map(e=>e.href));
  assert.equal(links.length,10);
+ assert.equal(await page.locator('#install,dialog').count(),0);
+ assert.equal(await page.locator('.card h3').nth(2).innerText(),'Pair Match');
  await page.tap('#sound');await page.tap('#theme');
  await page.tap('nav button:nth-child(2)');assert.equal(await page.locator('.card').count(),4);
  await page.close();
+ if(!process.env.APK_WEB){
  await context.setOffline(true);
  page=await context.newPage();
  await page.goto(base);
@@ -64,6 +67,7 @@ async function run(){
   assert.equal(await page.evaluate(()=>localStorage.getItem('saved-test')),'ok');
   console.log('PASS: broken and successful cache updates with retained local storage');
  }
+ }else page=await context.newPage();
  await page.goto(base);
  await page.tap('#theme');
  await page.setViewportSize({width:1320,height:870});
@@ -104,6 +108,7 @@ async function run(){
     const tap=i=>$$('.cell')[i].click();
     const click=s=>$(s).click();
     check(d===level&&mode==='playing','bad start');layout();
+    check(!document.querySelector('#bar,.track,[role="progressbar"]'),'timer bar returned');
     for(let j=1;j<=rounds;j++){
      const random=randomSource(roundSeed),n=d+4;
      if(id===0){
@@ -114,12 +119,21 @@ async function run(){
       until(()=>!action);pads.forEach(tap);
      }else if(id===2){
       const ids=shuffle(range(12),random).slice(0,[6,8,12][d]),deck=shuffle([...ids,...ids],random);
+      check(new Set(fruits.map((_,i)=>fruit(i))).size===12,'distinct fruit artwork');
+      check($$('.fruit').length===0,'card secrets exposed');
       ids.forEach(v=>{tap(deck.indexOf(v));tap(deck.lastIndexOf(v))});
+      check($$('.pairs .hit .fruit').length===ids.length*2,'missing fruit pairs');
      }else if(id===3){
       const path=pathBoard(n,[4,6,9][d]+extra,random);
       until(()=>!action);path.forEach(tap);
      }else if(id===4){
-      const {changed}=shiftBoard(d,extra,random);until(()=>!action);changed.forEach(tap);
+      const {changed}=shiftBoard(d,extra,random);
+      const tiles=$$('.shift .cell');
+      until(()=>!!$('.cover'));
+      check(tiles.length===[6,12,16][level]&&tiles.every(t=>t.isConnected&&t.querySelector('.cover')),'shift cover changed grid');
+      until(()=>!action);
+      check(tiles.every(t=>t.isConnected&&t.querySelector('.glyph'))&&!$('#bar'),'shift recall grid');
+      changed.forEach(tap);
      }else if(id===5){
       const marked=$$('.lit');until(()=>!action);marked.forEach(e=>e.click());
      }else if(id===6){
@@ -164,6 +178,15 @@ async function run(){
   }
  }
  assert.deepEqual(errors,[]);
+ await page.goto(links[2]);await page.tap('#practice');
+ assert(await page.evaluate(()=>{
+  const random=randomSource(roundSeed),ids=shuffle(range(12),random),deck=shuffle([...ids,...ids],random);
+  const tiles=$$('.pairs .cell');
+  tiles[0].click();tiles[deck.findIndex(v=>v!==deck[0])].click();
+  if($$('.fruit').length!==2)return false;
+  until(()=>!action);
+  return tiles.every(t=>t.querySelector('.backface')&&t.ariaLabel.endsWith('face down'))&&!$('.fruit');
+ }),'mismatched cards must hide both fruit pictures and names');
  await page.goto(links[0]);await page.tap('#variant');await page.tap('#play');
  const goal=await page.evaluate(()=>{const g=$$('.lit').map(c=>rotateIndexCW(+c.dataset.i,6));until(()=>!action);return g});
  for(const i of goal)await page.tap('[data-i="'+i+'"]');

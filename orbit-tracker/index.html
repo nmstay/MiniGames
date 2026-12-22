@@ -1,13 +1,13 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10111a">
+<meta name="theme-color" content="#181433">
 <title>Orbit Tracker · MiniGames</title>
 <link rel="icon" href="../icon.svg">
 <link rel="manifest" href="../manifest.json">
 <style>*{box-sizing:border-box}
-:root{color-scheme:dark;--bg:#10111a;--panel:#1b1d2b;--raised:#282b3e;--edge:#34384c;--text:#f5f5fc;--sub:#abb0c7;--lime:#d1f878;--accent:var(--lime);--bad:#ff8898;--good:#80ebbc;--dark:#151721;--font:system-ui,"Segoe UI",sans-serif}
-:root[data-theme=light]{color-scheme:light;--bg:#f5f5fb;--panel:#fff;--raised:#ececf6;--edge:#d9daea;--text:#17192b;--sub:#595f75;--accent:#436518;--bad:#b31640;--good:#177354}
+:root{color-scheme:dark;--bg:#181433;--panel:#27214b;--raised:#373061;--edge:#4f4579;--text:#fffaff;--sub:#ccc6ea;--lime:#ffda5f;--accent:#ffda5f;--bad:#ff819b;--good:#6bf2c4;--dark:#261944;--font:ui-rounded,"Arial Rounded MT Bold",system-ui,"Segoe UI",sans-serif}
+:root[data-theme=light]{color-scheme:light;--bg:#fff7eb;--panel:#fff;--raised:#f0edff;--edge:#dbd4f1;--text:#2b2050;--sub:#635a7c;--accent:#6832b4;--bad:#b31640;--good:#13775f}
 body{background:var(--bg);color:var(--text);font:500 16px/1.4 var(--font);margin:0;-webkit-tap-highlight-color:transparent}
 button,a{font:inherit;color:inherit;border:none;text-decoration:none;cursor:pointer;touch-action:manipulation;user-select:none}
 button{background:transparent;min-height:44px;min-width:44px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-weight:650;padding:0 13px}
@@ -27,7 +27,7 @@ h1,h2,h3{line-height:1.14;letter-spacing:-.04em}
 h1{font-size:clamp(32px,5vw,54px);font-weight:850}
 h2{font-size:24px}
 p{color:var(--sub);font-weight:450}
-.hero{position:relative;isolation:isolate;padding:32px 4%;color:var(--dark);background:#b9a3ff;border-radius:30px;overflow:hidden}
+.hero{position:relative;isolation:isolate;padding:32px 4%;color:var(--dark);background:linear-gradient(115deg,#ffdf6d 10%,#ffb77d 58%,#ff89b5);border-radius:30px;overflow:hidden;box-shadow:inset 0 -5px #562d7820}
 .eyebrow,small{font-size:11px;line-height:1.35;letter-spacing:1.3px;font-weight:800;text-transform:uppercase}
 .eyebrow{gap:6px}
 .eyebrow .icon{width:17px;fill:currentColor}
@@ -36,25 +36,36 @@ p{color:var(--sub);font-weight:450}
 .primary{justify-content:center;border-radius:16px;gap:12px;background:var(--lime);color:var(--dark);min-height:52px;font-size:17px;font-weight:750;width:100%;padding:0 20px}
 .hero .primary{margin-top:22px;background:var(--dark);color:white;width:max-content;min-height:46px;border-radius:24px;font-size:15px}
 .drawing{position:absolute;inset:0 0 0 43%;z-index:-1}
-.drawing i{border:1.5px solid #37276e40;width:66%;aspect-ratio:1;border-radius:100%;position:absolute;top:50%;left:49%;transform:translate(-50%,-50%)}
+.drawing i{border:1.5px solid #fff7bb99;width:66%;aspect-ratio:1;border-radius:100%;position:absolute;top:50%;left:49%;transform:translate(-50%,-50%)}
 .drawing i+i{width:84%}
 .drawing b{font-size:44px;position:absolute;top:55%;left:10%}
 .drawing b:last-child{top:7%;left:80%;font-size:32px}
-.art{display:grid;place-items:center;color:var(--dark);background:var(--tone);width:74px;aspect-ratio:1;border-radius:23%;flex-shrink:0}
-.art svg{fill:currentColor;width:76%}
+.art{display:grid;place-items:center;color:var(--dark);background:var(--tone);width:74px;aspect-ratio:1;border-radius:27%;flex-shrink:0;box-shadow:inset 0 -4px #29174a22,inset 0 3px #ffffff65}
+.art svg{width:86%}
+.drawing .art svg,.feature .art svg{filter:drop-shadow(0 3px 0 #32145122)}
 .drawing .art{position:absolute;top:50%;left:50%;width:26%;border:3px solid var(--dark);box-shadow:0 6px var(--dark);transform:translate(-112%,-46%) rotate(-22deg)}
 .drawing .art:nth-child(4){transform:translate(12%,-43%) rotate(20deg)}
 .drawing .art:nth-child(5){transform:translate(-50%,-66%) rotate(-4deg)}
-.section{justify-content:space-between;margin:26px 0 10px}
-#install,.best{color:var(--accent);font-size:14px;font-weight:700}
-#install{padding-right:4px}
+.section{justify-content:space-between;margin:30px 0 16px}
+.best{color:var(--accent);font-size:14px;font-weight:700}
 nav{gap:8px;margin-bottom:20px}
 nav button{font-size:14px;padding:0 18px;border-radius:25px;background:var(--panel);color:var(--sub);border:1px solid var(--edge)}
-nav [aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
+nav button{--tab:#ffdb62}
+nav button:nth-child(2){--tab:#b699ff}
+nav button:nth-child(3){--tab:#ff9e73}
+nav button:nth-child(4){--tab:#73e5f6}
+nav button:nth-child(5){--tab:#ff9bc0}
+nav [aria-pressed=true]{background:var(--tab);color:var(--dark);border-color:var(--tab)}
 .library{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:14px}
 .card{display:flex;align-items:center;gap:17px;padding:21px 18px;background:var(--panel);border:1px solid var(--edge);border-radius:22px;transition:border-color .18s}
 .card:hover,.tool:hover{border-color:var(--accent)}
-.card small{font-size:10px;color:var(--sub)}
+.card{background:linear-gradient(115deg,color-mix(in srgb,var(--game) 12%,var(--panel)),var(--panel) 72%);border-color:color-mix(in srgb,var(--game) 26%,var(--panel));box-shadow:0 4px 0 #140d2d18}
+.card:hover{border-color:var(--game)}
+.card small{font-size:10px;color:var(--game)}
+.card .best{color:var(--game)}
+[data-theme=light] .card :is(small,.best){color:color-mix(in srgb,var(--game) 32%,var(--dark))}
+.card:nth-child(odd) .art{transform:rotate(-5deg)}
+.card:nth-child(even) .art{transform:rotate(4deg)}
 .card h3{font-size:19px;margin:4px 0 5px}
 .card p{font-size:13px}
 .best{margin-top:13px;font-size:12px;gap:5px}
@@ -77,7 +88,7 @@ dialog p{margin:18px 0;line-height:1.6}
  .drawing b:last-child{font-size:20px;top:14%;left:62%}
  nav{gap:4px;justify-content:space-between;margin-bottom:14px}
  nav button{font-size:clamp(11px,3.2vw,14px);padding:0 1.7vw;flex-grow:1}
- .section{margin:16px 0 6px}.section h2{font-size:21px}
+ .section{margin:22px 0 12px}.section h2{font-size:21px}
  .card{gap:15px;padding:14px 15px}.card h3{margin:2px 0 4px}.best{margin-top:8px}
  .library{gap:10px}
 }
@@ -86,6 +97,15 @@ dialog p{margin:18px 0;line-height:1.6}
 .play header strong{font-size:clamp(15px,4.6vw,20px);letter-spacing:-.5px}
 .play header a{background:transparent;border:0}
 .play{text-align:center;user-select:none}
+.play .primary{background:var(--game);box-shadow:inset 0 -4px #24133525}
+.play main{--detail:var(--game)}
+[data-theme=light] .play main{--detail:color-mix(in srgb,var(--game) 32%,var(--dark))}
+.play .eyebrow,.play .message{color:var(--detail)}
+.play .stats{border:1px solid var(--edge);background:color-mix(in srgb,var(--game) 6%,var(--panel))}
+.stats>div+div{border-left:1px solid var(--edge)}
+.feature::before,.feature::after{content:'✦';color:var(--detail);grid-area:1/1;transform:translate(-83px,-17px);font-size:26px}
+.feature::after{transform:translate(83px,17px);color:var(--accent);font-size:30px}
+.feature .art{grid-area:1/1}
 #screen{min-height:calc(100dvh - 66px - env(safe-area-inset-bottom));display:grid;align-items:center}
 .menu,.summary,#paused{padding:16px 0 24px;width:min(100%,410px);margin:auto}
 .feature{display:grid;place-items:center;height:clamp(90px,20dvh,170px);background:radial-gradient(ellipse closest-side,color-mix(in srgb,var(--game) 18%,transparent),transparent)}
@@ -110,10 +130,9 @@ dialog p{margin:18px 0;line-height:1.6}
 .stats>div{width:25%;display:grid;gap:3px}
 .stats small{font-size:10px;color:var(--sub);letter-spacing:.8px}
 .stats b{font-size:18px;font-variant-numeric:tabular-nums}
-#lives{color:var(--accent)}
-.message{display:grid;place-items:center;min-height:48px;font-size:16px;font-weight:700}
-.track{height:4px;border-radius:3px;background:var(--edge);margin:0 0 12px;overflow:hidden}
-#bar{height:100%;background:var(--game);width:0}
+#lives{color:#ff8ab1}
+[data-theme=light] #lives{color:#ba225f}
+.message{display:grid;place-items:center;min-height:48px;margin:6px 0 10px;font-size:16px;font-weight:700}
 #arena{--side:min(100vw - 28px,100dvh - 336px,434px);height:max(288px,var(--side));display:grid;place-items:center}
 .grid{--unit:max(48px,min((var(--side)) / var(--rows),(100vw - 28px) / var(--cols)));width:calc(var(--unit) * var(--cols));max-width:100%;aspect-ratio:var(--cols)/var(--rows);display:grid;grid-template-columns:repeat(var(--cols),1fr);grid-template-rows:repeat(var(--rows),1fr);gap:4px}
 .cell,.disc,#tray button,.single{color:var(--text);background:var(--raised);border-radius:clamp(9px,2.7vw,15px);position:relative;min-width:0;min-height:0;padding:0;font-size:22px;font-weight:800;touch-action:none}
@@ -126,7 +145,19 @@ dialog p{margin:18px 0;line-height:1.6}
 .hit{background:color-mix(in srgb,var(--good) 22%,var(--panel));box-shadow:inset 0 0 0 2px var(--good)}
 .miss{background:color-mix(in srgb,var(--bad) 30%,var(--panel));box-shadow:inset 0 0 0 3px var(--bad)}
 .answer,.ghost{box-shadow:inset 0 0 0 4px var(--good);background:color-mix(in srgb,var(--good) 28%,var(--raised))}
-.backface{font-size:24px;color:var(--sub)}.ring{position:absolute;inset:6%;border-radius:50%;border:2px solid var(--text)}
+.cover{color:var(--sub);font-size:24px}
+.pairs{gap:4px}
+.play:has(.pairs) #tray{display:none}
+#arena:has(.pairs){height:auto;min-height:0;padding:6px 0 16px}
+#arena .pairs{--unit:min(116px,(100vw - 28px)/4,max(48px,(100dvh - 288px)/var(--rows)))}
+.pairs .cell{background:linear-gradient(145deg,#8868f1,#5442bc);border:2px solid #b7a5ff;box-shadow:inset 0 -3px #2d1f7736}
+.backface{display:grid;place-items:center;color:#fff6ce;font-size:clamp(22px,6vw,33px);font-weight:900;transform:rotate(9deg);text-shadow:1px 2px #422592}
+.backface::before,.backface::after{content:'✦';position:absolute;font-size:10px;color:#b7ebff;top:0;left:-10px}
+.backface::after{top:auto;left:auto;bottom:1px;right:-10px}
+.pairs .turned{background:#fff6da;border-color:#ffc639;box-shadow:inset 0 -3px #ebaf4430}
+.pairs .turned.hit{background:#d4ffef;border-color:#4edcaf;box-shadow:inset 0 -3px #35c79235}
+.pairs .hit:after{content:'✓';position:absolute;top:-2px;right:-2px;color:#fff;background:#147256;font:bold 11px/15px system-ui;width:15px;height:15px;border-radius:50%}
+.fruit{width:95%;height:95%;pointer-events:none;position:absolute;inset:2.5%}
 .dot{background:var(--sub);width:10px;height:10px;border-radius:50%}
 .field{position:relative;width:max(288px,var(--side));aspect-ratio:1;background:var(--panel);border-radius:22px}
 .disc{background:var(--sub);position:absolute;width:16.5%;aspect-ratio:1;transform:translate(-50%,-50%)!important;border-radius:50%;transition:none}
@@ -338,7 +369,7 @@ function vaultBoard(d,rng){
 const games=[
  ['grid-pulse','Grid Pulse','Spatial','Tap the squares that flashed.','#b9a3ff','▦','4×4','5×5','6×6'],
  ['dual-signal-sequence','Dual-Signal Sequence','Sequence','Play back a pattern of beats.','#ff9f77','♫','4 pads','6 pads','9 pads'],
- ['geo-flip-pairs','Geo-Flip Pairs','Matching','Find the hidden pairs.','#78dbed','▣','6 pairs','8 pairs','12 pairs'],
+ ['geo-flip-pairs','Pair Match','Matching','Find each fruit’s twin.','#6de5fc','▣','6 pairs','8 pairs','12 pairs'],
  ['pathfinder-recall','Pathfinder Recall','Spatial','Retrace a disappearing trail.','#d4f779','⌁','4 steps','6 steps','9 steps'],
  ['spot-the-shift','Spot the Shift','Focus','Spot the symbols that changed.','#ff99c7','◈','1 change','2 changes','3 changes'],
  ['orbit-tracker','Orbit Tracker','Focus','Track the marked discs.','#80e4c1','◉','1 of 4','2 of 6','3 of 8'],
@@ -373,7 +404,7 @@ const paths={
  arrow:'M4 12h16m-7-7 7 7-7 7',back:'M20 12H4m7-7-7 7 7 7',
  play:'M6 4l13 8-13 8z',pause:'M8 5v14m8-14v14',reset:'M4 10a8 8 0 1 1 1 7M4 4v6h6',
  star:'M12 2l3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z',
- yes:'M4 12l5 5L20 6',no:'M5 5l14 14m0-14L5 19',download:'M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4',
+ yes:'M4 12l5 5L20 6',no:'M5 5l14 14m0-14L5 19',
  help:'M9 9a3 3 0 1 1 5 2q-2 1-2 3M12 17h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0'
 };
 function icon(name){return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${paths[name]}"/></svg>`}
@@ -384,24 +415,9 @@ const symbols=[
  '<path d="M3 10l17 10 17-10v11L20 32 3 21Z"/>','<path d="M20 3a17 17 0 1 0 17 17H20Z"/>',
  '<path d="M4 6h8v28H4zm12 0h8v28h-8zm12 0h8v28h-8z"/>'
 ];
-const colors=['#b9a3ff','#ff9f77','#78dbed','#d4f779','#ff99c7','#ffce69','#80e4c1','#93bbff','#ffcbb4'];
+const colors=['#bd9bff','#ff906d','#61e2ff','#c0f961','#ff8abc','#ffcf43','#55e9bd','#91b5ff','#ffcbb4'];
 function glyph(i){return `<svg class="glyph" aria-hidden="true" viewBox="0 0 40 40" style="--ink:${colors[i]}">${symbols[i]}</svg>`}
-function art(i){
- const body=[
-  range(9).map(j=>`<rect x="${8+j%3*17}" y="${8+Math.floor(j/3)*17}" width="14" height="14" rx="4" opacity="${[1,3,4,8].includes(j)?1:.25}"/>`).join(''),
-  [16,32,52,24,42,14].map((h,j)=>`<rect x="${6+j*9}" y="${32-h/2}" width="6" height="${h}" rx="3"/>`).join(''),
-  '<rect x="7" y="12" width="31" height="41" rx="6" transform="rotate(-13 22 32)" opacity=".4"/><rect x="24" y="11" width="31" height="42" rx="6" transform="rotate(10 39 32)"/><path fill="var(--tone)" d="m40 20 8 13-12 9-6-12z"/>',
-  '<path fill="none" stroke="currentColor" stroke-width="5" d="M12 48V16h19v32h20V16"/>'+[[12,48],[12,16],[31,16],[31,48],[51,48],[51,16]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="6"/>`).join(''),
-  '<path d="M19 6 31 27H7Z"/><circle cx="46" cy="18" r="11"/><rect x="8" y="36" width="21" height="21" rx="4"/><path d="m46 31 4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/>',
-  '<circle cx="32" cy="32" r="11"/><ellipse cx="32" cy="32" rx="30" ry="15" fill="none" stroke="currentColor" stroke-width="4" transform="rotate(-39 32 32)"/><circle cx="16" cy="28" r="6"/><circle cx="50" cy="35" r="5"/>',
-  '<path d="M9 22q13 10 0 20m12-29q22 19 0 38M36 6q29 26 0 52" stroke-linecap="round" stroke-width="7" stroke="currentColor" fill="none"/>',
-  '<path d="M7 8h32v15H23v16H7zm19 18h15v15h16v15H26z"/><path d="M43 8h14v29H43zM7 42h15v14H7z" opacity=".4"/>',
-  '<path stroke="currentColor" fill="none" stroke-width="5" d="M12 52V32h20V12m0 20h20V12M32 32v20"/>'+[[12,52],[32,12],[52,12],[32,52]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="7"/>`).join(''),
-  '<path fill-rule="evenodd" d="M8 25a19 19 0 1 1 28 17L20 58H8V46l11-11A19 19 0 0 1 8 25zm13-2a7 7 0 1 0 14 0 7 7 0 1 0-14 0Z" transform="translate(6 0)"/>'
- ][i];
- return `<span class="art" style="--tone:${games[i][4]}"><svg viewBox="0 0 64 64" aria-hidden="true">${body}</svg></span>`;
-}
-const logo='<svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><path d="M2 2h16v16H2zM22 18 30 2l9 16zM2 22l16 0v16H2z"/><circle cx="30" cy="30" r="8"/></svg>';
+const logo='<svg class="logo" viewBox="0 0 40 40" aria-hidden="true"><rect x="1" y="1" width="17" height="17" rx="5" fill="#ff729d"/><path fill="#ffcd4d" d="M21 18 30 1l9 17Z"/><rect x="1" y="22" width="17" height="17" rx="5" fill="#9975ff"/><circle cx="30" cy="30" r="9" fill="#30dab9"/></svg>';
 let theme=storage.get('minigames_theme',storage.get('gridpulse_v1_theme','dark'));
 let sound=storage.get('minigames_sound',storage.get('gridpulse_v1_sound',true)),audio;
 function beep(i=1,duration=.12){
@@ -440,15 +456,50 @@ if('serviceWorker' in navigator && location.protocol!=='file:'){
    reg.active.postMessage('status',[ch.port2]);
  }).catch(()=>{if($('#offline'))$('#offline').textContent='Online play'});
 }
+// Inline drawings use one 100-unit coordinate system so the smallest cards stay sharp.
+const ink='#301d49',cream='#fffaf0',mint='#40dc93',gold='#ffd338',pink='#ff6594';
+const pathShape=(d,fill='none',w=3.6,stroke=ink)=>`<path d="${d}" fill="${fill}" stroke="${stroke}" stroke-width="${w}"/>`;
+const oval=(x,y,r,h,fill,w=3.6)=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${h}" fill="${fill}" stroke="${ink}" stroke-width="${w}"/>`;
+const dot=(x,y,r,fill=ink)=>oval(x,y,r,r,fill,0);
+const shine=d=>pathShape(d,'none',4,'#fff9db');
+const sparkle=(x,y,r,color=cream)=>pathShape(`M${x} ${y-r}q1 ${r} ${r} ${r}q-${r} 1 -${r} ${r}q-1 -${r} -${r} -${r}q${r} -1 ${r} -${r}`,color,0);
+function smile(x,y,scale=1,mood=0){
+ const eye=(cx)=>oval(cx,0,3.5,5.7,ink,0)+dot(cx+1,-2,1.2,'white');
+ const eyes=mood===2?pathShape('M-20 0q5-9 10 0M10 0q5-9 10 0'):eye(-15)+(mood===1?pathShape('M11 -3l8 3-8 3'):eye(15));
+ const mouth=mood===3?oval(0,6,3,4,ink,0):mood===2?pathShape('M-6 4Q0 20 6 4Z',ink,2):pathShape('M-5 4q5 7 10 0','none',3);
+ return `<g transform="translate(${x} ${y}) scale(${scale})">${oval(-20,6,5,2.6,'#ff8294',0)+oval(20,6,5,2.6,'#ff8294',0)+eyes+mouth}</g>`;
+}
+const picture=(art,cls='drawing-icon')=>`<svg class="${cls}" viewBox="0 0 100 100" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${art}</svg>`;
+function strawberry(){
+ return pathShape('M50 24C-17 13 15 86 48 94C75 94 121 14 50 24Z','#ff415b')
+  +pathShape('M46 24Q37 6 20 13L32 25Q14 28 15 41L41 32L49 44L58 31L82 39Q82 26 66 24L80 12Q63 9 54 21L56 6H46Z',mint)
+  +shine('M24 47l-1 5')
+  +[[33,42],[65,43],[77,49],[36,71],[52,79],[63,70]].map(([x,y])=>oval(x,y,2.1,3.4,'#ffe983',0)).join('')+smile(50,56,1,1);
+}
+function art(i){
+ const body=[
+  ()=>range(9).map(k=>`<rect x="${9+k%3*28}" y="${9+Math.floor(k/3)*28}" width="25" height="25" rx="7" stroke="${ink}" stroke-width="3" fill="${[1,3,8].includes(k)?gold:k===4?pink:cream}"/>`).join('')+smile(49,49,.43),
+  ()=>pathShape('M25 65V24L81 10V62H69V30L38 38V65Z','#994ffd')+oval(25,69,20,18,gold)+oval(70,65,21,18,'#ff6796')+smile(25,67,.59)+smile(70,64,.6,2)+sparkle(50,19,9),
+  strawberry,
+  ()=>pathShape('M8 69Q-2 45 19 43H49Q69 43 68 24','none',13,ink)+pathShape('M8 69Q-2 45 19 43H49Q69 43 68 24','none',6,cream)+oval(15,74,11,11,pink)+pathShape('M67 70C12 16 64-5 86 14Q109 34 67 70Z','#fe6158')+oval(68,32,17,17,cream)+smile(68,32,.64)+oval(67,82,20,4,ink,0),
+  ()=>pathShape('M13 39L21 16L42 20L54 7L69 25L87 27L80 48L91 64L71 72L66 92L45 83L25 90L21 70L4 58Z',gold)+oval(37,49,17,21,cream)+oval(67,46,16,20,cream)+oval(44,49,7,11,ink,0)+oval(74,46,7,11,ink,0)+dot(46,45,2,cream)+dot(76,42,2,cream),
+  ()=>oval(49,50,33,33,'#b694ff')+shine('M28 35q3-6 11-8')+pathShape('M72 25C126 -5 80 72 17 79Q-7 79 15 54Q10 78 64 46Q94 26 72 25Z',gold)+smile(43,42,.82,1)+sparkle(81,78,10)+dot(17,22,5,cream),
+  ()=>pathShape('M13 55V42C13 -5 87 -5 87 42V55H76V42C76 11 24 11 24 42V55Z',pink)+oval(50,58,34,30,cream)+smile(50,57,1.13,2)+[6,73].map(x=>`<rect x="${x}" y="42" width="21" height="35" rx="10" stroke="${ink}" stroke-width="4" fill="#7860ef"/>`).join(''),
+  ()=>pathShape('M8 8H59V33H34V59H8Z',gold)+pathShape('M38 37H64V64H91V90H38Z',pink)+pathShape('M65 8H91V59H69V29H65Z',cream)+pathShape('M8 64H33V90H8Z',mint)+smile(52,54,.48)+smile(21,77,.46,2),
+  ()=>pathShape('M23 34V16H8M77 33V16H91M50 65V87H85','none',6)+dot(9,16,7)+dot(90,16,7)+dot(85,87,7)+pathShape('M52 6L18 53H40L32 91L82 37H59L72 6Z',gold)+smile(51,43,.72),
+  ()=>pathShape('M25 50V34C25 2 75 2 75 34V50H62V34C62 19 38 19 38 34V50Z',cream)+`<rect x="14" y="39" width="72" height="51" rx="14" fill="${gold}" stroke="${ink}" stroke-width="4"/>`+smile(50,60,1.12,1)+shine('M23 54q0-6 6-6')
+ ][i]();
+ return `<span class="art" style="--tone:${games[i][4]}">${picture(body)}</span>`;
+}
 const [slug,title,category,rule,accent]=games[GAME];
 const isDaily=new URLSearchParams(location.search).has('daily')&&mix.includes(GAME);
 const variantLabel=({0:'Rotate 90° clockwise',1:'Reverse order',3:'Reverse trail',5:'Slower motion'})[GAME];
 const guides=[
  'Watch the bright squares. When they fade, tap those locations in any order. With rotation on, top left becomes top right.',
  'Watch the pads flash, then tap in order. Two flashes of one pad count as two taps. Reverse starts with the last beat.',
- 'Turn over two cards. Matching symbols stay visible. A perfect board has no mismatches. Try to use fewer flips next time.',
+ 'Turn over two cards. Matching fruits stay face up. Find all the pairs in as few flips as you can.',
  'Follow the numbered dots. When they fade, tap or drag along the same route. In reverse, start at the last dot.',
- 'Study the symbols. After the blank screen, tap all symbols that are different. Positions stay fixed.',
+ 'Study the symbols. After the tiles turn over, tap every symbol that changed. Positions stay fixed.',
  'Memorize the starred discs. Keep watching them as they move without stars. Tap them once they stop.',
  'Compare each symbol with the one the chosen number of turns earlier. For 2 back, a circle, triangle, then circle is a match.',
  'Remember the lit cells. Select a block and tap where its top-left square belongs, or drag it onto the grid. Fill the original outline exactly. Undo lets you move the last block.',
@@ -475,9 +526,8 @@ function loop(now){
    if(action){
      elapsed+=dt;
      if(frame)frame(dt,elapsed);
-     $('#bar').style.width=Math.max(0,100-100*elapsed/total)+'%';
      if(elapsed>=total){
-       const cb=action;action=frame=null;$('#bar').style.width='0%';cb();
+       const cb=action;action=frame=null;cb();
      }
    }
  }
@@ -507,7 +557,7 @@ function guide(first){
  const samples=[
    'If the top row flashes, tap that row. With rotation, tap the right column.',
    'If you see ● ▲ ●, tap circle, triangle, circle.',
-   'If you turn over two different cards, remember both positions for your next try. A ring changes the symbol.',
+   'Found a strawberry and a pineapple? Remember their positions for when you spot their twins.',
    'If the trail goes right, then down, start where the first dot lit up and follow those two moves.',
    'If a triangle becomes a circle, tap the new circle.',
    'If a starred disc moves left, follow it even when it bounces back to the right.',
@@ -532,7 +582,7 @@ function start(training=false,retry=null){
  <div><small>Best</small><b>${record(GAME,d,variant).score||'—'}</b></div>
  <div><small>${GAME===2?'Flips':GAME===6?'Hits':'Round'}</small><b id="round"></b></div>
  <div><small>${[2,6].includes(GAME)||practice?'Streak':'Lives'}</small><b id="lives"></b></div></div>
- <div class="message" aria-live="polite"></div><div class="track"><div id="bar"></div></div>
+ <div class="message" aria-live="polite"></div>
  <div id="arena"></div><div id="tray"></div>
  <div class="controls"><button id="reset">${icon('reset')} Restart</button><span>${levels[d]}${variant?' +':''}</span><button id="pause">${icon('pause')} Pause</button></div></div>
  <div id="paused" hidden><h2>Paused</h2><button class="primary" id="resume">Resume</button><button id="menu">Game menu</button></div>`;
