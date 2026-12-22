@@ -20,7 +20,7 @@ const screenEl=$('#screen');
 let d=Number(storage.get('mode_'+GAME,0)),variant=false,practice=false,seed,round,roundSeed,rng,score,lives,stars,streak,longest,hits,attempts,errors,extra,bonus,seconds,flips,missed,mode;
 if(![0,1,2].includes(d))d=0;
 const rounds=GAME===2||GAME===6?1:5;
-let paused=false,clock=0,action=null,frame=null,last=0,total=0,elapsed=0,inputLock=false;
+let paused=false,action=null,frame=null,last=0,total=0,elapsed=0,inputLock=false;
 function cancel(){action=null;frame=null;inputLock=false;elapsed=total=0}
 function wait(ms,callback,animate){
  total=ms;elapsed=0;action=callback;frame=animate;last=performance.now();
@@ -29,7 +29,7 @@ function loop(now){
  const dt=Math.max(0,Math.min(now-last,80));
  last=now;
  if(mode==='playing'&&!paused){
-   seconds+=dt/1000;
+   if(!inputLock)seconds+=dt/1000;
    if(action){
      elapsed+=dt;
      if(frame)frame(dt,elapsed);
@@ -51,7 +51,7 @@ function menu(){
  <h1>${title}</h1><p>${rule}</p>
  <div class="tabs">${levels.map((v,i)=>`<button aria-pressed="${i===d}" data-mode="${i}">${v}<small>${games[GAME][6+i]}</small></button>`).join('')}</div>
  ${variantLabel?`<button id="variant" aria-pressed="${variant}">${variantLabel}<i></i></button>`:''}
- <div class="statline">${icon('star')} ${best.score?'Best '+best.score+' · '+(best.stars||0)+' stars'+(best.time?' · '+best.time+'s':''):'Set your first record'}</div>
+ <div class="statline">${icon('star')} ${best.score?'Best '+best.score+' · '+(best.stars||0)+' stars'+(best.time?' · '+best.time+'s':'')+(best.flips?' · '+best.flips+' flips':''):'Set your first record'}</div>
  <button id="play" class="primary">${icon('play')} Play</button>
  <div class="actions"><button id="how">${icon('help')} How to play</button><button id="practice">Practice</button></div>
  </section>`;
@@ -62,8 +62,20 @@ function menu(){
  $('#play').onclick=()=>storage.get('intro_'+GAME,false)?start():guide(true);
 }
 function guide(first){
+ const samples=[
+   'If the top row flashes, tap that row. With rotation, tap the right column.',
+   'If you see ● ▲ ●, tap circle, triangle, circle.',
+   'If you turn over two different cards, remember both positions for your next try. A ring changes the symbol.',
+   'If the trail goes right, then down, start where the first dot lit up and follow those two moves.',
+   'If a triangle becomes a circle, tap the new circle.',
+   'If a starred disc moves left, follow it even when it bounces back to the right.',
+   'For 1 back, choose Same when two circles appear in a row.',
+   'For a horizontal bar, tap its leftmost square. Use Undo to try a different fit.',
+   'For a star on the top row, try turning every wire in that row sideways.',
+   'If a square points to a star, choose the star whenever the square lock appears.'
+ ];
  const dialog=document.createElement('dialog');
- dialog.innerHTML=`<div class="example">${art(GAME)}</div><h2>${title}</h2><p>${guides[GAME]}</p><button class="primary">${first?'Got it · Play':'Got it'}</button>`;
+ dialog.innerHTML=`<div class="example">${art(GAME)}</div><h2>${title}</h2><p>${guides[GAME]}</p><p class="sample">${samples[GAME]}</p><button class="primary">${first?'Got it · Play':'Got it'}</button>`;
  screenEl.append(dialog);
  dialog.querySelector('button').onclick=()=>{storage.set('intro_'+GAME,true);dialog.close();dialog.remove();if(first)start()};
  dialog.oncancel=()=>dialog.remove();dialog.showModal();
@@ -150,7 +162,7 @@ function finish(){
   saved=storage.set(key(GAME,d,variant),result);
   if(isDaily&&finished) saved=storage.set('daily_'+today+'_'+GAME,true)&&saved;
  }
- const more=mix.find(i=>i!==GAME&&!storage.get('daily_'+today+'_'+i,false));
+ const more=mix.find(i=>i!==GAME&&!storage.get('daily_'+today+'_'+i,false))??mix[mix.indexOf(GAME)+1];
  screenEl.innerHTML=`<section class="summary">
  <div class="eyebrow">${practice?'PRACTICE · UNSCORED':newBest&&saved?'NEW BEST':levels[d].toUpperCase()}</div>
  <h1>${!lives?'Out of lives':accuracy===100?'Perfect run!':'Run complete'}</h1>

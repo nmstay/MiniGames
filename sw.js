@@ -1,4 +1,4 @@
-const cacheName='minigames-98f932a9f665',assets=["manifest.json","icon192.png","icon512.png","icon.svg","index.html","grid-pulse/index.html","dual-signal-sequence/index.html","geo-flip-pairs/index.html","pathfinder-recall/index.html","spot-the-shift/index.html","orbit-tracker/index.html","echo-match/index.html","brick-fit/index.html","circuit-recall/index.html","key-vault/index.html"];
+const cacheName='minigames-e7401a17246c',assets=["manifest.json","icon192.png","icon512.png","icon.svg","index.html","grid-pulse/index.html","dual-signal-sequence/index.html","geo-flip-pairs/index.html","pathfinder-recall/index.html","spot-the-shift/index.html","orbit-tracker/index.html","echo-match/index.html","brick-fit/index.html","circuit-recall/index.html","key-vault/index.html"];
 const base=self.registration.scope;
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(cacheName);
